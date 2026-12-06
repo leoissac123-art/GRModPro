@@ -1,15 +1,28 @@
 /* GrModPro display settings: theme, text size, motion, and language.
    Saved on this device only. */
 (() => {
+  const loadingRoot = document.documentElement;
+  loadingRoot.classList.add("gmp-loading");
+  let loadingFinished = false;
+  const finishLoading = () => {
+    if (loadingFinished) return;
+    loadingFinished = true;
+    loadingRoot.classList.remove("gmp-loading");
+  };
+  window.addEventListener("load", () => window.setTimeout(finishLoading, 180), { once: true });
+  window.setTimeout(finishLoading, 2600);
   const KEY = "gmp-site-settings-v3";
   const LANGS = [["", "English (original)"], ["es", "Español"], ["pt", "Português"], ["fr", "Français"], ["de", "Deutsch"], ["it", "Italiano"], ["nl", "Nederlands"], ["pl", "Polski"], ["tr", "Türkçe"], ["ru", "Русский"], ["uk", "Українська"], ["ar", "العربية"], ["hi", "हिन्दी"], ["id", "Bahasa Indonesia"], ["vi", "Tiếng Việt"], ["th", "ไทย"], ["tl", "Filipino"], ["ja", "日本語"], ["ko", "한국어"], ["zh-CN", "中文 (简体)"], ["zh-TW", "中文 (繁體)"]];
-  let s = { theme: "dark", size: "normal", motion: false, language: "" };
+  let s = { theme: "light", size: "normal", motion: false, language: "" };
   try { s = Object.assign(s, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 
   const root = document.documentElement;
   function apply() {
-    const light = s.theme === "light" || (s.theme === "system" && matchMedia("(prefers-color-scheme: light)").matches);
+    const systemLight = s.theme === "system" && matchMedia("(prefers-color-scheme: light)").matches;
+    const light = s.theme === "light" || systemLight;
+    const dark = s.theme === "dark" || (s.theme === "system" && !systemLight);
     root.classList.toggle("gmp-light", light);
+    root.classList.toggle("gmp-dark", dark);
     root.classList.toggle("gmp-large-text", s.size === "large");
     root.classList.toggle("gmp-reduce-motion", !!s.motion);
   }
