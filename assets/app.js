@@ -29,7 +29,11 @@ export const MODS = window.GMP_MODS || [];
 export const CATS = window.GMP_CATEGORIES || [];
 export const findMod = id => MODS.find(m => m.id === id);
 
-const downloadHref = path => "https://github.com/leoissac123-art/GRModPro/raw/refs/heads/main/" + String(path || "").replace(/^\/+/, "");
+const downloadHref = path => {
+  const clean = String(path || "").replace(/^\/+/, "");
+  if (!/^downloads\/[A-Za-z0-9._-]+\.(?:mcaddon|mcpack)$/i.test(clean)) return "#";
+  return "https://raw.githubusercontent.com/leoissac123-art/GRModPro/main/" + clean.split("/").map(encodeURIComponent).join("/");
+};
 
 /* Toast */
 let toastTimer;
