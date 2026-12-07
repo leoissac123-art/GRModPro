@@ -29,10 +29,10 @@ export const MODS = window.GMP_MODS || [];
 export const CATS = window.GMP_CATEGORIES || [];
 export const findMod = id => MODS.find(m => m.id === id);
 
-const downloadHref = path => {
+export const downloadHref = path => {
   const clean = String(path || "").replace(/^\/+/, "");
   if (!/^downloads\/[A-Za-z0-9._-]+\.(?:mcaddon|mcpack)$/i.test(clean)) return "#";
-  return "https://raw.githubusercontent.com/leoissac123-art/GRModPro/main/" + clean.split("/").map(encodeURIComponent).join("/");
+  return new URL(clean.split("/").map(encodeURIComponent).join("/"), "https://leoissac123-art.github.io/GRModPro/").href;
 };
 
 /* Toast */
@@ -54,7 +54,7 @@ export function cardHTML(m) {
   const isFav = favs.includes(m.id);
   const details = "project.html?id=" + encodeURIComponent(m.id);
   const action = m.ready
-    ? `<a class="btn btn-primary" href="${esc(downloadHref(m.download))}" target="_blank" rel="noopener noreferrer" data-download="${esc(m.id)}">${icon("download")}Download</a><button class="btn" type="button" data-slideshow="${esc(m.id)}">Preview</button><a class="btn" href="${details}">Details</a>`
+    ? `<a class="btn btn-primary" href="${esc(downloadHref(m.download))}" download data-download="${esc(m.id)}">${icon("download")}Download</a><button class="btn" type="button" data-slideshow="${esc(m.id)}">Preview</button><a class="btn" href="${details}">Details</a>`
     : `<button class="btn" type="button" data-slideshow="${esc(m.id)}">Preview</button><a class="btn" href="${details}">Learn more</a>`;
   return `<article class="card${m.ready ? "" : " is-soon"}">
     <div class="card-cover">

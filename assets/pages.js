@@ -1,5 +1,5 @@
 /* GrModPro — per-page logic. Each page sets <body data-page="..."> */
-import { icon, esc, MODS, CATS, findMod, renderCards, cardHTML, toast } from "./app.js?v=9";
+import { icon, esc, MODS, CATS, findMod, renderCards, cardHTML, toast, downloadHref } from "./app.js?v=10";
 import * as auth from "./auth.js";
 
 const CODE_RE = new RegExp("\\x60([^\\x60]+)\\x60", "g");
@@ -92,10 +92,10 @@ if (page === "project") {
           <h1>${esc(m.title)}</h1>
           <p class="lead">${esc(m.description)}</p>
           <div class="project-actions">
-            ${m.ready ? `<a class="btn btn-primary btn-lg" href="https://raw.githubusercontent.com/leoissac123-art/GRModPro/main/${esc(m.download)}" data-download="${esc(m.id)}" target="_blank" rel="noopener noreferrer">${icon("download")}Download ${esc(m.fileType)}</a>` : `<span class="btn btn-lg" aria-disabled="true">Not available to download yet</span>`}
+            ${m.ready ? `<a class="btn btn-primary btn-lg" href="${esc(downloadHref(m.download))}" download data-download="${esc(m.id)}">${icon("download")}Download ${esc(m.fileType)}</a>` : `<span class="btn btn-lg" aria-disabled="true">Not available to download yet</span>`}
             <div class="row">
               <button class="btn" type="button" data-fav="${esc(m.id)}" data-fav-label aria-pressed="${fav}" aria-label="${fav ? "Remove from" : "Save to"} favorites: ${esc(m.title)}">${icon("heart")}<span>${fav ? "Saved" : "Save"}</span></button>
-              ${(m.extras || []).map(x => `<a class="btn" href="https://raw.githubusercontent.com/leoissac123-art/GRModPro/main/${esc(x.href)}" data-download="${esc(m.id)}" target="_blank" rel="noopener noreferrer">${icon("download")}${esc(x.label)}</a>`).join("")}
+              ${(m.extras || []).map(x => `<a class="btn" href="${esc(downloadHref(x.href))}" download data-download="${esc(m.id)}">${icon("download")}${esc(x.label)}</a>`).join("")}
             </div>
           </div>
           ${m.note ? `<div class="notice">${icon("alert")}<span>${esc(m.note)} Always back up your world before adding new packs.</span></div>` : ""}

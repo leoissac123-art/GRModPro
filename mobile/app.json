@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "GrModPro",
+    "slug": "grmodpro-mobile",
+    "scheme": "grmodpro",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.grmodpro.mobile"
+    },
+    "android": {
+      "package": "com.grmodpro.mobile"
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
