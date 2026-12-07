@@ -1,5 +1,5 @@
 /* GrModPro — per-page logic. Each page sets <body data-page="..."> */
-import { icon, esc, MODS, CATS, findMod, renderCards, cardHTML, toast, downloadHref } from "./app.js?v=9";
+import { icon, esc, MODS, CATS, findMod, renderCards, cardHTML, toast, downloadHref } from "./app.js?v=10";
 import * as auth from "./auth.js";
 
 const CODE_RE = new RegExp("\\x60([^\\x60]+)\\x60", "g");
